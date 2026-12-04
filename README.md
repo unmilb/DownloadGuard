@@ -6,6 +6,10 @@ A tiny Windows tray app that **keeps your PC awake while something is downloadin
 
 There's no installer, no admin rights and no background service. It's a single 26 KB `.exe`.
 
+![Download Guard's tray menu, opened from its icon near the Windows clock](docs/screenshot.png)
+
+**[⬇ Download the latest release](https://github.com/unmilb/DownloadGuard/releases/latest)**
+
 ## How it works
 
 Every 5 seconds Download Guard reads how many bytes your real network adapters have received. Virtual, VPN, Hyper-V and Bluetooth adapters are skipped so traffic isn't counted twice. It averages the speed over 30 seconds. While that average stays above the threshold (200 KB/s by default), it asks Windows not to sleep through [`SetThreadExecutionState`](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate). Once the speed stays below the threshold for 3 minutes, it gives control back to Windows.
